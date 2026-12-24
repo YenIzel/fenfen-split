@@ -1,0 +1,14 @@
+{
+  "name": "fenfen-split",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs",
+    "build": "node scripts/build.mjs && node scripts/validate-artifact.mjs"
+  }
+}
