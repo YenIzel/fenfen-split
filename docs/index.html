@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="分分 FenFen 是給朋友出遊、聚餐使用的免費分帳工具。建立主題、分享 ID，逐筆分攤代墊費用，一鍵結算誰該付給誰。">
+<title>分分 FenFen｜一起出遊，輕鬆分帳</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTQiIGZpbGw9IiMzMTVmZWMiLz48cGF0aCBkPSJNMjAuNSA5YTEzLjIgMTMuMiAwIDEgMCAxMy4xIDE1aC0xM3oiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTI0IDcuNVYyMGgxMi41QTEzLjQgMTMuNCAwIDAgMCAyNCA3LjUiIGZpbGw9IiNiOGVkOWMiLz48L3N2Zz4K">
+<style>*{box-sizing:border-box}
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;color:#192941;--blue:#2f5fe8;--line:#e2e8f1;--sub:#61738c;background:#fff;font-synthesis:weight}
+body,h1,h2,h3,p,fieldset{margin:0}
+body{line-height:1.55;padding-bottom:65px}
+button,input,textarea{font:inherit;color:inherit}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;min-height:46px;cursor:pointer;border:1px solid transparent;border-radius:12px;background:none;font-weight:650;transition:background .15s,box-shadow .15s;color:inherit;white-space:nowrap}
+button:disabled{opacity:.55;cursor:wait}
+button:active{transform:scale(.985)}
+a{text-decoration:none;color:var(--blue)}
+:focus-visible{outline:3px solid #88abff;outline-offset:3px}
+svg{flex:none}
+[hidden]{display:none!important}
+.wrap{width:min(1080px,90%);margin:auto}
+header{border-bottom:1px solid #eaf0f6;background:#fff}
+.bar,.between,.row,.brand,.tr{display:flex;align-items:center;gap:12px}
+.bar,.between{justify-content:space-between}
+.bar{height:80px}
+.brand{color:#152744;font-size:1.48rem;font-weight:900;gap:9px;letter-spacing:.02em}
+.brand b{font:800 1.35rem/1 Arial,sans-serif;letter-spacing:-.045em;color:var(--blue)}
+.plain,.link,.square{min-height:38px;padding:0 7px;font-size:.925rem;color:#52627a}
+.link,.blue{color:var(--blue)}
+.link:hover,.plain:hover,.square:hover{color:var(--blue);background:#f1f6ff}
+#account{background:#f2f6fc;padding:0 15px;min-height:41px;border-radius:24px;color:#304361}
+.primary{background:var(--blue);color:white;box-shadow:0 3px 6px #2449a214}
+.primary:hover{background:#1748ce}
+.secondary{background:#fff;border-color:#d2deef;color:#254469}
+.secondary:hover{background:#f8fbff;border-color:#7c9ce7;color:var(--blue)}
+.hero{margin-top:40px;min-height:300px;padding:52px 4.6%;border-radius:24px;background:#e9f3ff url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NzAgMzIwIiBmaWxsPSJub25lIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2U5ZjNmZiIvPjxzdG9wIG9mZnNldD0iLjMzIiBzdG9wLWNvbG9yPSIjZTlmM2ZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50Pgo8ZyBpZD0icGluZSIgc3Ryb2tlPSIjMjEzZTY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0wIDB2LTM5Ii8+PHBhdGggZD0iTTAtMTA2bC0xOCA0MWg4bC0xNiAzM2gxM2wtMTkgMjYgMzItMyAzMSAzLTE4LTI2aDEyTDExLTY1aDdaIiBmaWxsPSIjNmRiOWEzIi8+PHBhdGggZD0iTTAtODl2NzZNMC0zOGwtOS05TTAtMjRsMTEtMTEiLz48L2c+CjxnIGlkPSJ3aGVlbCIgc3Ryb2tlPSIjMTczNDUzIiBzdHJva2Utd2lkdGg9IjMiPjxjaXJjbGUgcj0iMjMiIGZpbGw9IiMyODQ1NjYiLz48Y2lyY2xlIHI9IjEyLjUiIGZpbGw9IiNmZmZjZjAiLz48Y2lyY2xlIHI9IjUiIGZpbGw9IiM4ZmE4YmMiLz48L2c+CjxnIGlkPSJjbCI+PHBhdGggZD0iTTAgMHE0LTExIDE4LTEwYzItMjMgMzMtMjkgNDQtOXExNS0zIDIwIDEwUTkzLTkgOTYgMFoiIGZpbGw9IiNmZmYiLz48L2c+CjwvZGVmcz4KPGNpcmNsZSBjeD0iNDYwIiBjeT0iOTIiIHI9IjU0IiBmaWxsPSIjZmZkYTc1Ii8+Cjx1c2UgaHJlZj0iI2NsIiB4PSIyMjQiIHk9Ijg1Ii8+PHVzZSBocmVmPSIjY2wiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwNyA2NCkgc2NhbGUoLjcpIi8+PHVzZSBocmVmPSIjY2wiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwOCAxNDQpIHNjYWxlKC42KSIvPgo8cGF0aCBkPSJNMTA1IDIwOCAyMTIgMTQzbDI2IDE0IDg0LTY3cTgtOCAxNi0xbDc2IDYxIDcxLTQ1IDEwMCA2NCA4NS02NHYxNDJIMTA1IiBmaWxsPSIjYjFkMWZhIi8+CjxwYXRoIGQ9Im0yODQgMTIwIDM4LTMwcTgtOCAxNi0xbDQzIDM1LTI2LTktNyAxMC0xOS0xNS0xOCAxNy01LTExWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMjIgMjEwYzk4LTcgMTMzLTUxIDE4OC00NyA3MCA1IDY2IDM4IDE0NiAxMXMxMjktMTggMTY2LTQycTY0LTQzIDE0OC01N3YxNjNIMjJaIiBmaWxsPSIjODliNmVkIi8+CjxwYXRoIGQ9Ik0zNzkgMjAyYzEwNi0yOCAxNTQtMyAyMDYtNDVxNDUtMzIgODUtMjN2OTRIMzc5IiBmaWxsPSIjNTA3ZmMwIi8+CjxwYXRoIGZpbGw9IiM5NmQ3ZjIiIGQ9Ik0xNSAyMDNoNjU1djk0SDE1eiIvPgo8ZyBzdHJva2U9IndoaXRlIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi42Ij48cGF0aCBkPSJNOTkgMjEyaDk5bTIwIDBoMjNtLTExOSAxOGg0NG0yOCAxMWg2Mm0tMTA5IDExaDU5bTMzMi0zN2gxMTVtLTg1IDExaDI5Ii8+PC9nPgo8cGF0aCBkPSJtMjA5IDIxMyAxOS0yN3YyN1oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJtMjMxIDIxMyAxLTE5IDEyIDE5IiBmaWxsPSIjZmY5NDY1Ii8+PHBhdGggZD0iTTIwNiAyMTZoNDBsLTcgNWgtMjdaIiBmaWxsPSIjMzI1MzgwIi8+CjxwYXRoIGQ9Ik0wIDI5NnExNTUtNTUgMjcyLTQ2IDc5IDYgMTYzLTYgMTM1LTI2IDIzNS0xMnY4OEgwWiIgZmlsbD0iI2FiZGNhNSIvPgo8cGF0aCBkPSJNMCAzMTlxMTkwLTQwIDM3OC00NHQyOTItMTl2MTlRNTEzIDI5MyA0MTUgMjk1dC0yMDggMjVIMFoiIGZpbGw9IiNmZmY1ZDQiLz4KPHBhdGggZD0iTTAgMGgyNTB2MzIwSDBaIiBmaWxsPSJ1cmwoI2ZhZGUpIi8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2MiAyNDEpIHNjYWxlKC44OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MDMgMjM4KSBzY2FsZSgxLjQzKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0OSAyNTIpIHNjYWxlKC45NSkiLz4KPGcgc3Ryb2tlPSIjMTczNDUzIiBzdHJva2Utd2lkdGg9IjMuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTE3OSA2M2MtMzIgMy02MiAyOS00NyA0MiAxNiAxNCAzOC0yMyA3LTIzLTI2IDAtNTIgMTktNjUgNDUiIHN0cm9rZT0iIzY0OGJjMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI1IDgiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTE0IDE5MiA2NCkiPjxwYXRoIGQ9Im0xNTQgNTMgNzYtMTEtNDIgNDUtNi0yMFoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJtMTgyIDY3IDQ4LTI1LTM0IDMzLTggMTJaIiBmaWxsPSIjNjE5OGZmIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMyA0MjAgMjI1KSI+CjxlbGxpcHNlIGN4PSI0MjMiIGN5PSIyNzciIHJ4PSIxNDIiIHJ5PSI3IiBmaWxsPSIjNDU2NDg0IiBvcGFjaXR5PSIuMiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0zNDkgMTU0di0xNmgxNDV2MTZtLTE1NC0xNWgxNjUiLz4KPHJlY3QgeD0iMzYzIiB5PSIxMTUiIHdpZHRoPSI2NCIgaGVpZ2h0PSIyMyIgcng9IjYiIGZpbGw9IiNmZmI0NTUiLz4KPHBhdGggZD0iTTM4NSAxMTR2LTZoMTl2Nm0tMjcgMnYyMW0zNi0yMXYyMSIvPgo8cmVjdCB4PSI0MjkiIHk9IjEyMCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjE4IiByeD0iNiIgZmlsbD0iI2VlODI2MyIvPjxwYXRoIGQ9Ik00NDIgMTIwdjE4bTMwLTE4djE4Ii8+CjxwYXRoIGQ9Im0yOTIgMjA0IDI4LTQ1cTUtMTEgMjEtMTFoMTYzcTIyIDAgMjIgMjZ2NzNxMCAxMS0xMiAxMUgyOTJxLTExIDAtMTEtMTJ2LTIzcTAtMTIgMTEtMTkiIGZpbGw9IiNmZmZiZWQiLz4KPHBhdGggZD0iTTI4NCAyMTRxNC05IDE1LTloMjI3djQ1cTAgOC0xMiA4SDI4OXEtOCAwLTgtMTB2LTIwcTAtOSAzLTE0WiIgZmlsbD0iIzQ2N2NmNiIvPgo8cGF0aCBkPSJtMzAyIDE5NyAyMi0zNWgyM3YzNVoiIGZpbGw9IiNhN2UyZjUiLz4KPHJlY3QgeD0iMzYwIiB5PSIxNjIiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNSIgcng9IjUiIGZpbGw9IiNhYmUzZjYiLz4KPHJlY3QgeD0iNDE2IiB5PSIxNjIiIHdpZHRoPSI5NiIgaGVpZ2h0PSIzNSIgcng9IjUiIGZpbGw9IiNhYmUzZjYiLz4KPHBhdGggZD0iTTQ2MyAxNjJ2MzRtLTU1IDExdjQxaC00OHYtNDFtMTIgOWg5Ii8+CjxwYXRoIGQ9Im00MjAgMTY1IDEyIDE1LTEyIDE0bTg5LTI5LTExIDE1IDExIDE0IiBmaWxsPSIjZmZiYjY2IiBzdHJva2Utd2lkdGg9IjIuMyIvPgo8cGF0aCBkPSJtMzgyIDE2OC0xNSAyMW0yNy0xOC03IDEwbTU3LTExLTEyIDE5bTU1LTIxLTE1IDIyIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiLz4KPHJlY3QgeD0iMjc2IiB5PSIyMzkiIHdpZHRoPSIzMSIgaGVpZ2h0PSIxMyIgcng9IjUiIGZpbGw9IiNmZmZiZWQiLz4KPHJlY3QgeD0iNTA2IiB5PSIyMzkiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMiIgcng9IjUiIGZpbGw9IiNmZmZiZWQiLz4KPHBhdGggZD0iTTI4MiAyMThoMTV2MTNoLTE2IiBmaWxsPSIjZmZkNjVjIi8+PHBhdGggZD0iTTUyNSAyMThoLTEwdjEzaDEwIiBmaWxsPSIjZmE4NDViIi8+CjxwYXRoIGQ9Ik0zMTAgMjU1YTI4IDI4IDAgMCAxIDU2IDBtODUgMGEyOCAyOCAwIDAgMSA1NiAwIiBmaWxsPSIjZmZmYmVkIi8+Cjx1c2UgaHJlZj0iI3doZWVsIiB4PSIzMzgiIHk9IjI1NSIvPjx1c2UgaHJlZj0iI3doZWVsIiB4PSI0NzkiIHk9IjI1NSIvPgo8cGF0aCBkPSJNNDg5IDIxN2gtMzJtMzIgOGgtMzIiIHN0cm9rZT0iI2Q1ZWRmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPHJlY3QgeD0iMzQ1IiB5PSIxODgiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNSIgcng9IjQiIGZpbGw9IiNmZmYiLz4KPC9nPgo8cGF0aCBkPSJNMTQwIDI5MXEyLTIxIDE5LTEyIDYtMjcgMjUtMTggOCAzIDkgMTQgMTctNyAyMiAxMm0zNDIgMjVxNy0zNCAzMi0yMSAxMy0zMiAzNy0yMCA5IDUgMTEgMTUgMjEtMTYgMzUtMnY0MEg1NjBaIiBmaWxsPSIjNzZiZDg4IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0ibTIyOSAyNzctNC03bTggNiA1LTltMjg5IDM4LTItOG02IDcgNi03bS0yNTIgMTYtMi03bTcgNSA1LThtMjcwLTQ4IDMtN20tOSA3LTQtNSIgc3Ryb2tlPSIjNDc4Yjc0IiBzdHJva2Utd2lkdGg9IjIuOCIvPgo8cGF0aCBkPSJNMzY5IDU1cTctNiAxMyAyIDEtOCAxMC05bTkgMjFxNS02IDExIDEgMi03IDgtOCIgc3Ryb2tlLXdpZHRoPSIyLjQiLz4KPC9nPjwvc3ZnPgo=') right bottom/auto 100% no-repeat;display:flex;align-items:center}
+h1{font-size:clamp(1.9rem,3.25vw,2.55rem);font-weight:850;line-height:1.32;letter-spacing:.006em}
+em{font-style:normal;color:var(--blue)}
+.hero p{color:#4c6380;margin:13px 0 30px;font-size:1.04rem}
+.hero button{min-height:49px;padding:0 23px}
+.hero .secondary{color:#284da5;border-color:#cedef8}
+h2{font-size:1.45rem;font-weight:800;line-height:1.4}
+h3{font-size:1.13rem;font-weight:720}
+h2,h3,b,span,p{overflow-wrap:anywhere}
+.sect{margin:40px 0 20px}
+.sect h2{display:flex;gap:10px;align-items:center}
+.sect h2 small{display:inline-flex;align-items:center;justify-content:center;background:#eff3fa;padding:2px 9px;min-width:27px;border-radius:30px;font-size:.9rem;font-weight:650;color:#546783}
+.segments{display:flex;background:#f2f5f9;border-radius:11px;padding:4px;gap:2px}
+.segments button,.tabs button{padding:0 16px;min-height:32px;border-radius:8px;font-size:.91rem;font-weight:550;color:#63718b}
+.segments button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #15234617;color:#2859da;font-weight:700}
+.empty,.box,.card,.summary,.table,details{border:1px solid var(--line);border-radius:18px}
+.empty{text-align:center;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 14px;border:1.5px dashed #ccd9ea;background:#fbfcff;gap:6px}
+.empty svg{margin-bottom:7px}
+.empty p,.muted,.total span,small,.hint,.sub{color:var(--sub);font-size:.925rem}
+.empty p{font-size:1rem}
+.empty .link{margin-top:3px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{padding:22px;transition:.2s;color:inherit;box-shadow:0 3px 10px #14234306}
+.card:hover{box-shadow:0 6px 20px #36527a12;transform:translateY(-2px);border-color:#aac3f7}
+.card h3{margin:17px 0 6px}
+.card .row{gap:6px}
+.total{padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
+.art{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:none}
+.a0{color:#365fe2;background:#e4edff}.a1{color:#bd5e23;background:#fff0df}.a2{color:#188473;background:#dff7ef}.a3{color:#8555c0;background:#f3eaff}.a4{color:#ad5175;background:#fbe7ef}
+.badge{font-size:.86rem;font-weight:650;background:#e1f8ef;color:#13785e;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.done{color:#506279;background:#e7ecf4}
+dialog{border:0;border-radius:22px;padding:0;width:min(460px,94vw);max-height:90dvh;color:inherit;box-shadow:0 30px 140px #14274435}
+dialog::backdrop{background:#132c495c;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+form{padding:26px 30px 30px;display:flex;flex-direction:column;gap:19px}
+form p{color:#52647e;line-height:1.7}
+form h3+p{margin-top:-12px}
+.full{width:100%;padding:0 10px}
+fieldset{border:0;min-width:0;padding:0}
+label,legend{font-weight:650;font-size:.95rem}
+legend{margin-bottom:10px}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;font-size:1rem;font-weight:500;background:#fff;border:1px solid #cfd9e6;border-radius:11px;padding:11px 13px;display:block;margin-top:7px;min-width:0}
+input::placeholder{color:#8493a8}
+input:focus,textarea:focus{outline:2px solid #8dacff;outline-offset:0}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue);margin:0;flex:none}
+input[name=code]{text-transform:uppercase}
+input[name=amount]{font-size:1.45rem!important;font-weight:700!important}
+.pick{display:grid;text-align:center;gap:6px;position:relative;cursor:pointer;font-size:.875rem;font-weight:500;color:#53647b}
+.pick input{position:absolute;opacity:0}
+.pick input:checked+.art,.pick input:focus-visible+.art{outline:2px solid var(--blue);outline-offset:2px}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:2px 0}
+#error:empty{display:none}
+.red,#error{color:#bd3942}
+.warn{background:#fff5e6;color:#91460d;font-size:.94rem;padding:13px;border-radius:12px}
+.code{letter-spacing:.08em;font:bold 1.7rem monospace;background:#eef5ff;border-radius:12px;padding:20px 5px;text-align:center;color:#2354d8;user-select:all}
+#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,8px);color:#fff;background:#172944;border-radius:13px;padding:12px 18px;pointer-events:none;opacity:0;transition:.2s;width:max-content;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+.center{text-align:center;margin-top:60px}
+.back{margin:24px 0 14px}
+.back a{font-size:.94rem;font-weight:650}
+.summary,.box{padding:28px}
+.summary{background:#f0f6ff;border-color:#deebfc}
+.summary .art{background:#fff}
+.sub{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0;color:#5c6b80;font-size:.94rem}
+.stats h2{margin-top:4px;color:#172945;font-size:clamp(1.15rem,2.2vw,1.65rem);font-variant-numeric:tabular-nums}
+.stats .red{color:#bd3942}.stats .blue{color:var(--blue)}
+.stats>div+div{padding-left:12%;border-left:1px solid #d2def0}
+.controls{border-top:1px solid #dbe6f6;padding-top:20px}
+.controls>.plain{color:#2854c1;padding-left:0;font-weight:700;letter-spacing:.05em}
+.box{margin-top:20px}
+.box h2{font-size:1.2rem}
+.line,.shareline{padding:14px 0;border-bottom:1px solid var(--line)}
+.line strong,summary strong{white-space:nowrap}
+.hint{margin-top:10px}
+.tabs{display:flex;gap:18px}
+.tabs button{border-radius:0;min-height:44px;font-size:1.1rem;padding:0 2px}
+.tabs button[aria-pressed=true]{border-bottom:3px solid var(--blue);color:var(--blue);font-weight:bold}
+details{margin:10px 0}
+summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:17px 22px;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary strong:after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid #778aa5;border-bottom:2px solid #778aa5;transform:rotate(45deg);margin:0 2px 3px 18px}
+details[open] summary strong:after{transform:rotate(225deg);margin-bottom:0}
+small{display:block;font-weight:450;font-size:.875rem}
+.breakdown{background:#f6f9fe;border-radius:0 0 18px 18px;padding:12px 24px}
+.breakdown>div{margin:8px 0}
+.table{overflow:auto}
+.tr{display:grid;grid-template-columns:1.4fr repeat(3,1fr);text-align:right;padding:15px 20px;font-variant-numeric:tabular-nums;gap:6px}
+.tr>*{overflow-wrap:anywhere}
+.tr>*:first-child{text-align:left}
+.tr+.tr{border-top:1px solid var(--line)}
+.shareline{padding:9px 0}
+.shareline .share{width:40%!important;max-width:140px;text-align:right;margin:0!important;padding:7px 10px!important}
+.share:read-only{background:#f2f6fb!important;border-color:transparent!important}
+#remain{font-size:.95rem;font-weight:bold}
+@media(max-width:1080px){
+.hero{min-height:265px;background-size:57% auto;padding:42px 4%}
+.hero p{font-size:.965rem}
+.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+.hero{background-size:54% auto;padding:32px 3.5%;min-height:240px}
+.hero h1{font-size:1.78rem}
+.hero p{max-width:300px}.hero button{padding:0 14px}
+}
+@media(max-width:700px){
+.wrap{width:91%}.bar{height:66px}.brand img{width:33px;height:33px}.brand{font-size:1.2rem;gap:6px}.brand b{font-size:1.08rem}
+.bar .row{gap:3px}.bar button{font-size:.875rem;padding:0 6px;gap:4px}.bar button svg{width:17px}
+#account{padding:0 8px;min-height:35px}
+.hero{margin-top:20px;align-items:start;padding:27px 12px 0;justify-content:center;text-align:center;border-radius:19px;background-size:auto min(48vw,225px);min-height:calc(183px + min(48vw,225px))}
+.hero h1{font-size:clamp(1.45rem,6.6vw,2.1rem)}
+.hero p{font-size:.895rem;margin:10px auto 20px;max-width:100%}
+.hero .row{justify-content:center;gap:9px}
+.hero button{padding:0 13px;min-height:46px;font-size:.95rem;gap:5px}
+.sect{margin:28px 0 15px;gap:5px}
+.sect h2{font-size:1.15rem;gap:5px}.sect h2 small{font-size:.83rem;padding:1px 6px;min-width:22px}
+.segments button{padding:0 9px;font-size:.875rem}.segments{gap:0;padding:3px}
+.empty{padding:26px 10px;min-height:250px}.empty p{font-size:.9rem}
+.cards{grid-template-columns:1fr;gap:14px}
+.summary,.box{padding:18px 15px}
+.stats{gap:5px;font-size:.86rem;margin:19px 0}
+.stats h2{font-size:1.02rem}.stats>div+div{padding-left:8%}
+.controls{flex-direction:column;gap:8px;align-items:stretch;padding-top:8px}
+.controls .row button{flex:1;padding:0 6px;font-size:.94rem}
+.controls>.plain{align-self:start}
+.summary h2:not(.stats h2),h2{font-size:1.2rem}
+.tabs{gap:13px}.tabs button{font-size:1rem}
+.tr{font-size:.89rem;padding:14px 9px;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:5px}
+summary{padding:15px 10px}
+summary .art{display:none}summary strong:after{margin-left:8px}summary small{font-size:.83rem}
+form{padding:19px;gap:16px}
+.pick .art{width:42px;height:42px}
+}
+@media(max-width:390px){
+.bar .row svg{display:none}.brand b{font-size:1rem}
+.hero{padding-inline:5px}.hero p{font-size:.86rem}
+.hero button{padding:0 9px;font-size:.89rem}
+.segments button{padding:0 6px}.sect h2 small{display:none}
+.tr{font-size:.85rem}.tabs{gap:8px}
+}
+</style>
+
+</head>
+<body><div style="padding:9px 4%;background:#eef5ff;text-align:center;font-size:14px;color:#284769">單機試用 · 重新整理即清空　<label>切換身分 <select id="demo-user" style="font:inherit;padding:3px;color:#2452bc;border:1px solid #b6c9ef;border-radius:6px"><option value="0">成員 A</option><option value="1">成員 B</option><option value="2">成員 C</option></select></label></div>
+<header><div class="wrap bar"><a class="brand" href="#"><img width="39" height="39" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTQiIGZpbGw9IiMzMTVmZWMiLz48cGF0aCBkPSJNMjAuNSA5YTEzLjIgMTMuMiAwIDEgMCAxMy4xIDE1aC0xM3oiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTI0IDcuNVYyMGgxMi41QTEzLjQgMTMuNCAwIDAgMCAyNCA3LjUiIGZpbGw9IiNiOGVkOWMiLz48L3N2Zz4K" alt="">分分 <b>FenFen</b></a>
+<div class="row"><button class="plain" id="help">使用說明</button><button class="plain" id="account">我的身分</button></div></div></header>
+<main class="wrap" id="app"><p class="center">讀取中…</p></main>
+<dialog id="modal" aria-labelledby="caption"></dialog>
+<div role="status" aria-live="polite" id="toast"></div>
+<noscript>請開啟 JavaScript 以使用分分。</noscript>
+<script>const $=s=>globalThis.document?.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const app=$('#app'),modal=$('#modal');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'NT$ '+Number(n).toLocaleString('en-US');
+const pretty=s=>s.slice(0,5)+'-'+s.slice(5);
+const day=t=>new Date(t).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'});
+const icons={
+ plus:'M5 12h14M12 5v14',join:'M3 5h18v14H3z M7 10h3m-3 4h3m4-4h3m-3 4h3',
+ people:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4q6 3 0 7m2 4q4 1 4 6',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2c-1 .7-2 1-2 3m0 3v.1',
+ account:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
+ close:'M6 6l12 12M6 18 18 6',copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+ book:'M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6m-6 5h4',
+ check:'M4 12l5 5L20 6',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+ grid:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+ list:'M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3',refresh:'M20 10a8.2 8.2 0 1 0-1 7M20 4v6h-6',
+ trip:'M3 7h18v13H3zM9 7V4h6v3M7 7v13M17 7v13',meal:'M3 3v6q3 5 6 0V3M6 3v18M19 3q-6 3-5 11h5m0-11v18',
+ home:'M3 11l9-8 9 8v10h-7v-7h-4v7H3z',bag:'M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4',
+ remove:'M5 7h14M9 4h6M7 7l1 14h8l1-14M11 11v6m3-6v6'
+};
+const icon=(key,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${icons[key]}"/></svg>`;
+const cats=['trip','meal','home','bag','book'],titles=['旅行','聚餐','住宿','購物','其他'];
+const art=i=>`<span class="art a${i}">${icon(cats[i],26)}</span>`;
+const btn=(id,name,symbol='',type='primary')=>`<button type="button" data-act="${id}" class="${type}">${symbol?icon(symbol):''}${name}</button>`;
+const badge=c=>`<span class="badge ${c?'done':''}">${c?'已結算':'進行中'}</span>`;
+const button=(s)=>`<button class="primary full" type="submit">${s}</button>`;
+const field=(label,name,placeholder,len,value='')=>`<label>${label}<input name="${name}" autocomplete="off" maxlength="${len}" placeholder="${placeholder}" value="${esc(value)}" required></label>`;
+const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
+const nick=()=>['小安','阿凱','小晴'][active];
+let key,room=null,filter=0,pane=0,serial=0,timer,rooms=[],last='',busy=false;
+function notify(s){
+  const toast=$('#toast');toast.textContent=s;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),3000);
+}
+function showError(e){
+  if(modal.open)$('#error').textContent=e.message;
+  else notify(e.message);
+}
+
+  const demoDb={}, identities=[rnd(32),rnd(32),rnd(32)];
+  let active=0;
+  const choose=document.getElementById('demo-user');
+  choose.onchange=()=>{
+    active=Number(choose.value);key=identities[active];modal.close();
+    if(location.hash)location.hash='';else {pane=0;filter=0;load()}
+  };
+  async function api(action,d={}){
+    const r=demoDb[d.code],me=r?.members.find(x=>x.id===key);
+    const fail=s=>{throw Error(s)};
+    const summary=r=>({code:r.code,title:r.title,kind:r.kind,closed:r.closed,count:r.members.length,owner:r.members[0].id===key,total:split(r).sum,joined:r.members.some(m=>m.id===key)});
+    const name=(d.name||'').trim();
+    if(action==='list')return {rooms:Object.values(demoDb).reverse().map(summary).filter(r=>r.joined)};
+    if(action==='create'){
+      if(!name||!d.title.trim())fail('請填寫主題和暱稱。');
+      const code=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");
+      demoDb[code]={code,title:d.title,kind:d.kind,members:[{id:key,name}],entries:[],closed:null};
+      return {code};
+    }
+    if(!r||!Object.hasOwn(demoDb,d.code))fail('試用版只能加入本頁已建立的主題。');
+    if(action==='lookup')return summary(r);
+    if(action==='read'&&me)return {...r,members:r.members.map(x=>({...x,me:x.id===key}))};
+    if(r.closed)fail('已結算。');
+    if(action==='join'){
+      if(!name||r.members.some(x=>x.name===name))fail('請輸入不重複的暱稱。');
+      if(!me)r.members.push({id:key,name});
+      return {code:r.code};
+    }
+    if(!me)fail('請先加入。');
+    if(action==='add')r.entries.unshift({...d,memo:d.memo||'共同支出',payer:key,created:Date.now()});
+    if(action==='remove')r.entries=r.entries.filter(x=>x.id!==d.id||x.payer!==key);
+    if(action==='settle'&&r.members[0].id===key)r.closed=Date.now();
+    return {code:r.code};
+  }
+function pop(title,content,submit){
+  modal.innerHTML=`<form><div class="between"><h2 id="caption">${title}</h2><button type="button" data-act="x" class="square" aria-label="關閉">${icon('close')}</button></div>${content}<div id="error" role="alert"></div></form>`;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+  modal.querySelector('form').onsubmit=async e=>{
+    e.preventDefault();
+    if(!submit||busy)return;
+    const target=e.target,send=target.querySelector('[type=submit]');
+    $('#error').textContent='';busy=true;send.disabled=true;
+    try{await submit(Object.fromEntries(new FormData(target)))}
+    catch(err){showError(err)}
+    finally{send.disabled=false;busy=false}
+  };
+}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);notify('已複製到剪貼簿')}
+  catch{pop('請手動複製',`<textarea readonly>${esc(text)}</textarea>`);$('textarea').select()}
+}
+const emptyPic=`<svg width="126" height="94" viewBox="0 0 126 94" fill="none" aria-hidden="true">
+<ellipse cx="62" cy="84" rx="47" ry="5" fill="#e7effc"/>
+<g stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 43V26q0-4 5-4h21l9 9h34v45H28Z" fill="#accaff" stroke="#4673cb"/>
+<path d="m51 8 38 7 6 12-10 48-45-8Z" fill="white" stroke="#4673cb"/>
+<path d="m88 16-2 10 8 1M58 25l18 3m-19 5 24 4m-26 4 9 2" stroke="#95b4ef"/>
+<path d="M23 42q-2 0-2 4l5 30q0 6 7 6h62q6 0 6-6l5-31q0-3-4-3Z" fill="#d9e8ff" stroke="#4673cb"/>
+<path d="M58 62h12m-6-6v12" stroke="#4673cb" stroke-width="3"/>
+<path d="m13 28 4 1m1-12 3 4m86 11 5-3M107 12v10m-5-5h10" stroke="#7a9fe7"/></g></svg>`;
+function home(){
+  room=null;
+  const filtered=rooms.filter(r=>filter===0||(filter===1?!r.closed:r.closed));
+  app.innerHTML=`<section class="hero"><div><h1>一起出遊，<em>輕鬆分帳</em></h1><p>記下每筆代墊，結算時就知道誰該付給誰。</p>
+    <div class="row">${btn("create","建立主題","plus")}${btn("join","輸入 ID 加入","join","secondary")}</div></div></section>
+    <div class="between sect"><h2>我的主題 <small>${rooms.length}</small></h2><div class="segments">${['全部','進行中','已結算'].map((s,i)=>`<button data-act="filter${i}" aria-pressed="${filter===i}">${s}</button>`).join('')}</div></div>
+    ${filtered.length?`<div class="cards">${filtered.map(r=>`<a class="card" href="#r/${r.code}"><div class="between">${art(r.kind)}${badge(r.closed)}</div><h3>${esc(r.title)}</h3>
+    <div class="muted row">${icon('people',16)} ${r.count} 人 · ${r.owner?'我建立的':'我加入的'}</div><div class="between total"><span>總支出</span><strong>${fmt(r.total)}</strong></div></a>`).join('')}</div>`:
+    `<section class="empty">${emptyPic}<h3>${!rooms.length?'還沒有分帳主題':filter===1?'沒有進行中的主題':'還沒有已結算的主題'}</h3><p>${filter===2?'完成結算後，帳目會保留在這裡。':'建立新主題，或輸入朋友分享的 ID 加入。'}</p>${!rooms.length?btn("example","看看分帳範例","","link"):""}</section>`}`;
+}
+function nameField(){return field('你的暱稱','name','朋友怎麼稱呼你？',16,nick())}
+function openRoom(code){
+  modal.close();pane=0;
+  if(location.hash==='#r/'+code)load();else location.hash='r/'+code;
+}
+function create(){
+  pop('建立主題',field('主題名稱','title','例如，台南兩天一夜',32)+`<fieldset><legend>主題圖示</legend><div class="between">${titles.map((s,i)=>`<label class="pick"><input type="radio" name="kind" value="${i}" ${i===0?'checked':''}>${art(i)}${s}</label>`).join('')}</div></fieldset>`+nameField()+`<p class="hint">建立後會產生專屬 ID，分享給朋友就能一起記帳。</p>`+button("建立主題"),async d=>{
+    const r=await api('create',{...d,kind:Number(d.kind)});
+    openRoom(r.code);notify("主題已建立，現在可以邀請朋友了！");
+  });
+}
+function join(code=''){
+  pop("加入主題",field("主題 ID","code","請輸入 10 碼 ID",80,code)+button("查找主題"),async d=>lookup(d.code));
+}
+async function lookup(value){
+  const code=value.trim().split('#join/').pop().replace(/[\s-]/g,'').toUpperCase();
+  const r=await api('lookup',{code});
+  if(r.joined)return openRoom(code);
+  pop('加入主題',`<div class="topic row">${art(r.kind)}<div><h3>${esc(r.title)}</h3><small>${r.count} 位成員 · ${pretty(code)}</small></div></div>`+(r.closed?'<p>這個主題已結算，不再接受新成員。</p>':nameField()+button("確認加入")),async d=>{
+    await api('join',{...d,code});openRoom(code);notify('已加入主題');
+  });
+}
+function help(){
+  pop("使用說明",`<h3>建立或加入主題</h3><p>輸入暱稱就能開始。把主題 ID 或邀請連結私下傳給朋友，持有 ID 的人都能加入並查看整本帳。</p>
+  <h3>誰先付款，誰來記帳</h3><p>填入自己實付的總金額，勾選分攤成員並均分，或自訂每人負擔的金額。若你也有消費，記得算入自己。</p>
+  <h3>確認帳目再結算</h3><p>記錯時，可展開明細刪除自己的支出再重填。建立者結算後，所有人都能查看轉帳清單，帳目永久鎖定。實際轉帳由你們自行完成。</p>
+  <h3>單機試用版</h3><p>記下建立的 ID，再用頁首選單切換成員加入。重新整理即清空，正式版才有跨裝置功能。</p>`);
+}
+function identity(){
+  pop("我的身分",`<p>目前使用${nick()?`的最近暱稱為「${esc(nick())}」`:'此瀏覽器的專屬身分'}。個人備份碼可在另一台裝置恢復所有主題及建立者權限。</p><p class="warn">備份碼等同密碼，切勿傳給朋友。邀請朋友請使用主題 ID。</p>${btn('backup','複製個人備份碼','copy','secondary full')}<hr><h3>恢復其他身分</h3><label>備份碼<input type="password" name="token" autocomplete="off" required maxlength="64" placeholder="貼上 64 碼個人備份碼"></label><p class="hint">切換前請先備份目前身分。</p>${button("檢查備份碼")}`,async d=>{
+    const token=d.token.trim();const r=await api('list',{},token);
+    if(!r.rooms.length)throw Error("找不到主題，請檢查備份碼。");
+    pop("切換身分",`<p>找到 ${r.rooms.length} 個主題。請確認已妥善保存原本的備份碼，才能再切換回來。</p>${button('確認切換')}`,async()=>{
+      key=token;localStorage.setItem("fen-key",key);localStorage.setItem('fen-name',r.rooms[0].name);modal.close();location.hash='';load();
+    });
+  });
+}
+
+function split(r){
+  const rows=r.members.map(m=>({...m,paid:0,owed:0,net:0}));
+  const person=id=>rows.find(p=>p.id===id);
+  let sum=0;
+  for(const e of r.entries){
+    sum+=e.amount;person(e.payer).paid+=e.amount;
+    for(const [id,v] of Object.entries(e.shares))person(id).owed+=v;
+  }
+  for(const p of rows)p.net=p.paid-p.owed;
+  const queue=sign=>rows.filter(p=>p.net*sign>0).map(p=>({name:p.name,n:Math.abs(p.net)})).sort((a,b)=>b.n-a.n);
+  const pay=queue(-1),get=queue(1),transfers=[];
+  while(pay.length&&get.length){
+    const from=pay[0],to=get[0],amount=Math.min(from.n,to.n);
+    transfers.push({from:from.name,to:to.name,amount});
+    if(!(from.n-=amount))pay.shift();
+    if(!(to.n-=amount))get.shift();
+  }
+  return {sum,rows,person,transfers};
+}
+function equal(ids,n){
+  return Object.fromEntries(ids.map((id,i)=>[id,Math.floor(n/ids.length)+(i<n%ids.length?1:0)]).filter(([,v])=>v>0));
+}
+function result(transfers){
+  return transfers.map(t=>`<div class="between line"><span><b>${esc(t.from)}</b>　付給　<b>${esc(t.to)}</b></span><strong>${fmt(t.amount)}</strong></div>`).join('')||'<p>每個人的帳都平了，無須轉帳。</p>';
+}
+function members(rows){
+  return `<div class="table"><div class="tr muted"><span>成員</span><span>已付</span><span>應分攤</span><span>應收／付</span></div>${rows.map((m,i)=>`<div class="tr"><span>${esc(m.name)}${m.me?'（我）':''}${i?'':'<small>建立者</small>'}</span><span>${m.paid.toLocaleString()}</span><span>${m.owed.toLocaleString()}</span><b class="${m.net<0?'red':'blue'}">${m.net>0?'+':''}${m.net.toLocaleString()}</b></div>`).join('')}</div><p class="hint">單位為新台幣元，正數應收，負數應付。</p>`;
+}
+function example(){
+  const s=split({members:[{id:'a',name:'小安'},{id:'b',name:'阿凱'},{id:'c',name:'小晴'}],entries:[{payer:'a',amount:900,shares:{a:300,b:300,c:300}},{payer:'b',amount:200,shares:{a:100,c:100}}]});
+  pop('分帳範例',`<p>小安付了 900 元晚餐，三人均分。阿凱另外幫小安和小晴各付 100 元車資。</p>${members(s.rows)}<h3>抵銷後的轉帳清單</h3>${result(s.transfers)}${btn('create','建立我的主題','plus','primary full')}`);
+}
+function agenda(){
+  const r=room,{rows,person,sum,transfers}=split(r),me=rows.find(m=>m.me);
+  const items=r.entries.map(e=>`<details><summary><div class="row"><span class="art a0">${icon('book')}</span><div><b>${esc(e.memo)}</b><small>${esc(person(e.payer).name)} 付款 · ${day(e.created)} · ${Object.keys(e.shares).length} 人分攤</small></div></div><strong>${fmt(e.amount)}</strong></summary>
+  <div class="breakdown">${Object.entries(e.shares).map(([id,v])=>`<div class="between"><span>${esc(person(id).name)}</span><b>${fmt(v)}</b></div>`).join('')}${!r.closed&&e.payer===me.id?btn('remove'+e.id,'刪除這筆支出','remove','plain red'):''}</div></details>`).join('');
+  app.innerHTML=`<div class="between back"><a href="#">所有主題</a>${btn('reload','重新整理','refresh','plain')}</div>
+  <section class="summary"><div class="between"><div class="row">${art(r.kind)}<h2>${esc(r.title)}</h2></div>${badge(r.closed)}</div>
+  <div class="row sub">${rows.length} 位成員 · ${esc(me.name)}${rows[0].me?'（建立者）':''}</div>
+  <div class="stats"><div>總支出<h2>${fmt(sum)}</h2></div><div>我已付<h2>${fmt(me.paid)}</h2></div><div>${me.net<0?'我應付':'我應收'}<h2 class="${me.net<0?'red':'blue'}">${fmt(Math.abs(me.net))}</h2></div></div>
+  ${r.closed?`<div class="row hint">${icon('lock',17)} 帳目已鎖定 · ${new Date(r.closed).toLocaleDateString('zh-TW')} 結算</div>`:`<div class="between controls"><button class="plain" data-act="invite">ID ${pretty(r.code)} ${icon('copy',16)}</button><div class="row">${btn('invite','邀請朋友','people','secondary')}${btn('add','新增支出','plus')}</div></div>`}</section>
+  ${r.closed?`<section class="box"><div class="between"><h2>轉帳清單</h2>${btn('report','複製結果','copy','plain')}</div>${result(transfers)}<p class="hint">請自行完成轉帳，網站不會代扣款。</p></section>`:''}
+  <div class="between sect"><div class="tabs">${['支出明細 '+r.entries.length,'成員 '+rows.length].map((s,i)=>`<button data-act="pane${i}" aria-pressed="${pane===i}">${s}</button>`).join('')}</div>${!r.closed&&rows[0].me&&items?btn('settle','結算','check','secondary'):''}</div>
+  ${pane?members(rows):items||`<section class="empty">${emptyPic}<h3>還沒有支出</h3><p>${rows.length===1?'先邀請朋友加入，就能指定分攤對象。':'由先付款的人新增第一筆支出。'}</p></section>`}`;
+}
+function invite(){
+  const code=room.code;
+  pop('邀請朋友',`<p>記下 ID，再從頁首切換試用成員加入「${esc(room.title)}」。</p><div class="code">${pretty(code)}</div><div class="row">${btn('id','複製 ID','copy','secondary full')}</div><p class="hint">僅限同一頁面試用，請勿傳給朋友。</p>`);
+}
+function add(){
+  const r=room,id=rnd(18);
+  let mode=0;
+  const inputs=()=>$$('.share');
+  const update=()=>{
+    const n=Number($('#amount').value);
+    if(!mode){
+      const picked=$$('.pickbox:checked').map(x=>x.value),shares=equal(picked,n);
+      inputs().forEach(i=>{i.value=shares[i.dataset.id]||''});
+    }
+    const left=n-inputs().reduce((s,x)=>s+Number(x.value),0);
+    $('#remain').textContent=!n?'請輸入實付金額':left===0?'已分攤全部金額':left>0?'尚未分攤 '+fmt(left):'超出 '+fmt(-left);
+    $('#remain').className=left?'red':'blue';
+  };
+  pop('新增支出',`<label>我實付的金額（NT$）<input id="amount" name="amount" type="number" inputmode="numeric" min="1" max="99999999" step="1" placeholder="0" required></label>
+    <label>支出項目（選填）<input name="memo" maxlength="40" placeholder="例如，午餐、車資"></label>
+    <div class="between"><b>分攤對象</b><div class="segments"><button type="button" id="equal" aria-pressed="true">均分</button><button type="button" id="custom" aria-pressed="false">自訂</button></div></div>
+    <div id="portion">${r.members.map(m=>`<label class="between shareline"><span class="row"><input type="checkbox" class="pickbox" checked value="${m.id}">${esc(m.name)}${m.me?'（我）':''}</span><input type="number" inputmode="numeric" min="0" max="99999999" step="1" class="share" aria-label="${esc(m.name)} 分攤金額" data-id="${m.id}" readonly placeholder="0"></label>`).join('')}</div>
+    <small id="tip">勾選有消費的人，餘數依成員順序逐人多分 1 元。</small><div id="remain" role="status"></div>${button("儲存支出")}`,async d=>{
+    const shares=Object.fromEntries(inputs().filter(i=>+i.value>0).map(i=>[i.dataset.id,+i.value]));
+    if(Object.values(shares).reduce((a,x)=>a+x,0)!==+d.amount)throw Error("分攤總和必須等於實付金額。");
+    await api('add',{...d,amount:+d.amount,code:r.code,id,shares,memo:d.memo.trim()});
+    pane=0;modal.close();notify("已新增支出");load();
+  });
+  function switchMode(custom){
+    mode=custom;
+    $('#custom').setAttribute('aria-pressed',String(!!mode));$('#equal').setAttribute('aria-pressed',String(!mode));
+    inputs().forEach(i=>i.readOnly=!mode);$$('.pickbox').forEach(i=>i.hidden=!!mode);
+    $('#tip').textContent=mode?'請填寫每人的負擔金額，不分攤的人填 0 或留白。':'勾選有消費的人，餘數依成員順序逐人多分 1 元。';
+    update();
+  }
+  $('#equal').onclick=()=>switchMode(0);$('#custom').onclick=()=>switchMode(1);
+  $('#amount').oninput=update;$('#portion').oninput=update;update();$('#amount').focus();
+}
+function settle(){
+  const r=room,s=split(r);
+  pop('確認結算',`<p>${esc(r.title)} · ${s.rows.length} 人 · ${r.entries.length} 筆支出</p><h2>${fmt(s.sum)}</h2>${result(s.transfers)}<p class="warn">結算後無法復原，將停止加入、記帳與刪除。請先確認每個人都已記完。</p>${button("確認結算並鎖定")}`,async()=>{
+    await api("settle",{code:r.code,count:r.members.length,ids:r.entries.map(e=>e.id)});modal.close();pane=0;load();
+  });
+}
+function removeEntry(id){
+  const code=room.code;
+  pop('刪除支出',`<p>確定要刪除「${esc(room.entries.find(e=>e.id===id).memo)}」嗎？這項操作無法復原。</p>${button('確認刪除')}`,async()=>{
+    await api('remove',{code,id});modal.close();load();
+  });
+}
+const actions={join:()=>join(),create,example,invite,settle,add,x:()=>modal.close(),reload:()=>load(),backup:()=>copy(key),id:()=>copy(room.code),link:()=>copy(location.origin+location.pathname+'#join/'+room.code),
+report:()=>copy([room.title+'｜結算結果',...split(room).transfers.map(t=>`${t.from} 付給 ${t.to} ${fmt(t.amount)}`),'共計 '+fmt(split(room).sum)].join('\n'))};
+globalThis.document?.addEventListener("click",e=>{
+  const a=e.target.closest('[data-act]')?.dataset.act;
+  if(!a||busy)return;
+  if(a.startsWith('filter')){filter=+a.slice(-1);home()}
+  else if(a.startsWith('pane')){pane=+a.slice(-1);agenda()}
+  else if(a.startsWith('remove'))removeEntry(a.slice(6));
+  else actions[a]?.();
+});
+async function load(quiet=false){
+  if(quiet&&(modal.open||document.hidden||busy))return;
+  const seq=++serial,hash=location.hash,code=hash.match(/^#r\/([A-Z2-9]{10})$/)?.[1];
+  try{
+    const data=await api(code?'read':'list',code?{code}:{});
+    if(seq!==serial||location.hash!==hash||(quiet&&modal.open))return;
+    $('#offline')?.remove();
+    const snapshot=JSON.stringify(data);
+    if(quiet&&last===snapshot)return;
+    last=snapshot;
+    if(code){room=data;agenda()}
+    else{
+      rooms=data.rooms;home();
+      if(hash.startsWith('#join/')){
+        history.replaceState(null,'',location.pathname);
+        join(hash.slice(6));await lookup(hash.slice(6));
+      }
+    }
+  }catch(e){
+    if(seq!==serial)return;
+    if(modal.open)return showError(e);
+    if(quiet){if(!$('#offline'))app.insertAdjacentHTML('afterbegin','<p id="offline" class="warn">暫時無法同步，正在重試。</p>');return}
+    last='';app.innerHTML=`<div class="empty"><h3>${esc(e.message)}</h3><a href="#">返回首頁</a>${btn('reload','重試','refresh','secondary')}</div>`;
+  }
+}
+function start(){
+  try{
+    key=identities[active];
+  }catch{app.innerHTML='<p>請允許瀏覽器儲存網站資料，再重新載入。</p>';return}
+  $('#help').innerHTML=icon('help')+'使用說明';$('#help').onclick=help;
+  $('#account').innerHTML=icon('account')+'我的身分';$('#account').hidden=true;
+  window.onhashchange=()=>{modal.close();pane=0;filter=0;scrollTo(0,0);load()};
+  window.addEventListener('storage',e=>{if(e.key==='fen-key')location.reload()});
+  setInterval(()=>{if(room&&!room.closed)load(true)},7000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
+  load();
+}
+if(typeof document!=="undefined")start();
+
+
+</script></body></html>
